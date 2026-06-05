@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useLocation } from "wouter";
 import { Check, Zap, Building2, Sparkles, CreditCard, IndianRupee } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -229,14 +230,15 @@ export default function Pricing() {
   const [isYearly, setIsYearly] = useState(false);
   const [isLoading, setIsLoading] = useState<string | null>(null);
   const { toast } = useToast();
+  const [, navigate] = useLocation();
 
   const handleSubscribe = async (planId: string, gateway: "stripe" | "razorpay") => {
     if (planId === "free") {
-      toast({ title: "You're on the Free plan", description: "Start generating receipts right away." });
+      navigate("/");
       return;
     }
     if (planId === "business") {
-      toast({ title: "Contact Sales", description: "Reach us at sales@receiptai.com for Business pricing." });
+      toast({ title: "Contact Sales", description: "Reach us at sales@receiptai.com for a Business quote." });
       return;
     }
 

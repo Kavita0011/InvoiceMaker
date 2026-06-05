@@ -10,6 +10,8 @@ export interface ReceiptData {
   id: string;
   date: string;
   merchant: string;
+  address?: string;
+  phone?: string;
   taxId?: string;
   category: string;
   items: ReceiptItem[];

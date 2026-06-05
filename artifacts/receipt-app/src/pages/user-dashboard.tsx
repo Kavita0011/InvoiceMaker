@@ -1,4 +1,5 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
+import { useLocation } from "wouter";
 import {
   Receipt,
   TrendingUp,
@@ -19,6 +20,7 @@ import { Progress } from "@/components/ui/progress";
 import { useExpenses } from "@/lib/store";
 import { Link } from "wouter";
 import { cn } from "@/lib/utils";
+import { useToast } from "@/hooks/use-toast";
 
 const MOCK_USER = {
   name: "Arjun Mehta",
@@ -77,6 +79,9 @@ export default function UserDashboard() {
 
   const currentMonth = new Date().getMonth();
   const currentYear = new Date().getFullYear();
+  const [, navigate] = useLocation();
+  const { toast } = useToast();
+  const [showCancelConfirm, setShowCancelConfirm] = useState(false);
 
   const stats = useMemo(() => {
     const thisMonth = expenses.filter((e) => {
@@ -215,15 +220,60 @@ export default function UserDashboard() {
             </div>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <Button variant="outline" size="sm" className="flex items-center gap-2" data-testid="btn-download-invoices">
+            <Button
+              variant="outline"
+              size="sm"
+              className="flex items-center gap-2"
+              data-testid="btn-download-invoices"
+              onClick={() => toast({ title: "Invoices", description: "Connect Stripe to download payment invoices." })}
+            >
               <Download className="w-4 h-4" />
               Download Invoices
             </Button>
-            <Button variant="outline" size="sm" className="flex items-center gap-2 text-red-600 border-red-200 hover:bg-red-50 dark:border-red-900 dark:hover:bg-red-950" data-testid="btn-cancel-subscription">
+            <Button
+              variant="outline"
+              size="sm"
+              className="flex items-center gap-2 text-red-600 border-red-200 hover:bg-red-50 dark:border-red-900 dark:hover:bg-red-950"
+              data-testid="btn-cancel-subscription"
+              onClick={() => setShowCancelConfirm(true)}
+            >
               <AlertCircle className="w-4 h-4" />
               Cancel Subscription
             </Button>
           </div>
+          {showCancelConfirm && (
+            <div className="rounded-xl border border-red-200 dark:border-red-900 bg-red-50 dark:bg-red-950/30 p-4 flex flex-col gap-3">
+              <p className="text-sm font-medium text-red-800 dark:text-red-300">
+                Are you sure you want to cancel?
+              </p>
+              <p className="text-xs text-red-700 dark:text-red-400">
+                You'll lose access to Pro features at the end of your billing period on {MOCK_USER.nextBilling}.
+              </p>
+              <div className="flex gap-2">
+                <Button
+                  size="sm"
+                  variant="outline"
+                  className="flex-1"
+                  onClick={() => setShowCancelConfirm(false)}
+                  data-testid="btn-keep-subscription"
+                >
+                  Keep Subscription
+                </Button>
+                <Button
+                  size="sm"
+                  variant="destructive"
+                  className="flex-1"
+                  onClick={() => {
+                    setShowCancelConfirm(false);
+                    toast({ title: "Cancellation requested", description: "Your plan will remain active until " + MOCK_USER.nextBilling + "." });
+                  }}
+                  data-testid="btn-confirm-cancel"
+                >
+                  Yes, Cancel
+                </Button>
+              </div>
+            </div>
+          )}
         </CardContent>
       </Card>
 
