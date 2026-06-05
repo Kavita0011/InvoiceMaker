@@ -1,0 +1,122 @@
+import { Link, useLocation } from "wouter";
+import { useTheme } from "./theme-provider";
+import { Receipt, FileSearch, LayoutDashboard, Moon, Sun, Menu } from "lucide-react";
+import { Button } from "./ui/button";
+import { Sheet, SheetContent, SheetTrigger } from "./ui/sheet";
+import { cn } from "@/lib/utils";
+import { useState } from "react";
+
+export function Layout({ children }: { children: React.ReactNode }) {
+  const [location] = useLocation();
+  const { theme, setTheme } = useTheme();
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  const navigation = [
+    { name: "Receipt Creator", href: "/", icon: Receipt },
+    { name: "Parser", href: "/parser", icon: FileSearch },
+    { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
+  ];
+
+  const NavLinks = () => (
+    <div className="flex flex-col space-y-1">
+      {navigation.map((item) => {
+        const isActive = location === item.href;
+        return (
+          <Link key={item.name} href={item.href}>
+            <span
+              data-testid={`nav-link-${item.name.toLowerCase().replace(/\s+/g, "-")}`}
+              onClick={() => setIsMobileMenuOpen(false)}
+              className={cn(
+                "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-all cursor-pointer",
+                isActive
+                  ? "bg-primary text-primary-foreground"
+                  : "text-muted-foreground hover:bg-muted hover:text-foreground"
+              )}
+            >
+              <item.icon className="h-4 w-4" />
+              {item.name}
+            </span>
+          </Link>
+        );
+      })}
+    </div>
+  );
+
+  return (
+    <div className="grid min-h-screen w-full md:grid-cols-[240px_1fr] lg:grid-cols-[280px_1fr]">
+      <div className="hidden border-r bg-sidebar md:block">
+        <div className="flex h-full max-h-screen flex-col gap-2">
+          <div className="flex h-14 items-center border-b px-4 lg:h-[60px] lg:px-6">
+            <Link href="/">
+              <span className="flex items-center gap-2 font-semibold cursor-pointer">
+                <div className="h-6 w-6 rounded-md bg-primary flex items-center justify-center">
+                  <Receipt className="h-4 w-4 text-primary-foreground" />
+                </div>
+                <span>ReceiptAI</span>
+              </span>
+            </Link>
+          </div>
+          <div className="flex-1 overflow-auto py-2">
+            <nav className="grid items-start px-2 text-sm font-medium lg:px-4">
+              <NavLinks />
+            </nav>
+          </div>
+          <div className="mt-auto p-4 border-t">
+            <Button
+              variant="outline"
+              size="icon"
+              className="w-full flex items-center justify-center gap-2"
+              onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+              data-testid="button-toggle-theme"
+            >
+              <Sun className="h-[1.2rem] w-[1.2rem] rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
+              <Moon className="absolute h-[1.2rem] w-[1.2rem] rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
+              <span>Toggle Theme</span>
+            </Button>
+          </div>
+        </div>
+      </div>
+      <div className="flex flex-col">
+        <header className="flex h-14 items-center gap-4 border-b bg-background px-4 lg:h-[60px] lg:px-6 md:hidden">
+          <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
+            <SheetTrigger asChild>
+              <Button
+                variant="outline"
+                size="icon"
+                className="shrink-0 md:hidden"
+              >
+                <Menu className="h-5 w-5" />
+                <span className="sr-only">Toggle navigation menu</span>
+              </Button>
+            </SheetTrigger>
+            <SheetContent side="left" className="flex flex-col">
+              <div className="flex items-center gap-2 font-semibold mb-6">
+                <div className="h-6 w-6 rounded-md bg-primary flex items-center justify-center">
+                  <Receipt className="h-4 w-4 text-primary-foreground" />
+                </div>
+                <span>ReceiptAI</span>
+              </div>
+              <nav className="grid gap-2 text-lg font-medium">
+                <NavLinks />
+              </nav>
+            </SheetContent>
+          </Sheet>
+          <div className="flex-1 flex justify-end">
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+            >
+              <Sun className="h-5 w-5 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
+              <Moon className="absolute h-5 w-5 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
+              <span className="sr-only">Toggle theme</span>
+            </Button>
+          </div>
+        </header>
+        <main className="flex flex-1 flex-col gap-4 p-4 lg:gap-6 lg:p-6 bg-background">
+          {children}
+        </main>
+      </div>
+    </div>
+  );
+}

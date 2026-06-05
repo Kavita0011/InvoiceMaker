@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "AI Receipt Generator & Expense Tracker"
+version = "1.0.0"
+id = "artifacts/receipt-app"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22003
+
+[services.development]
+run = "pnpm --filter @workspace/receipt-app run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/receipt-app", "run", "build" ]
+publicDir = "artifacts/receipt-app/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22003"
+BASE_PATH = "/"

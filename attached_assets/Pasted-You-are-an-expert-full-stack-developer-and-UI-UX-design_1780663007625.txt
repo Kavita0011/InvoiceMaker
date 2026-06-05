@@ -1,0 +1,52 @@
+You are an expert full-stack developer and UI/UX designer. Your task is to build a beautiful, lightning-fast AI Receipt Generator & Expense Tracker Web App. 
+
+The application serves two core user intents: generating high-fidelity, realistic digital/thermal receipts via natural language instructions, and parsing uploaded receipt photos into clean, structured data.
+
+### Tech Stack
+- Frontend: React (Next.js App Router or Vite), Tailwind CSS, Shadcn/ui, Lucide React icons.
+- State Management: React Context or Zustand.
+- AI Integration: Mocked API handlers representing LLM + Vision models returning clean structured JSON responses.
+
+---
+
+### Key Feature Specifications & UX Guidelines
+
+#### 1. Dual-Core Navigation & Layout
+- A premium, clean dashboard featuring a top or sidebar navigation toggle between:
+  1. [AI Receipt Creator] (Text-to-Receipt Engine)
+  2. [AI Receipt Parser] (Image/PDF Extraction Engine)
+  3. [Expense Dashboard] (List of all generated & parsed records)
+
+#### 2. Engine 1: AI Receipt Creator (Split-Screen Layout)
+- Left Input Panel:
+  - Text Prompt box: "Describe what you need (e.g., 'A Starbucks receipt for 2 Lattes and a croissant totaling ₹450 with 5% GST from yesterday')."
+  - Quick-start Preset Buttons: [Restaurant], [Gas/Fuel], [Retail/Grocery], [SaaS Subscription].
+  - A prominent "Generate Receipt" button with a sleek haptic loading state.
+- Right Preview Panel:
+  - Renders a visually accurate, pixel-perfect simulated thermal POS receipt or standard professional invoice format.
+  - The receipt layout must dynamically update based on the AI output (displaying Store Name, Address, Line Items, Subtotal, Taxes/GST, Totals, Payment Mode, and an authentic barcode/QR code at the bottom).
+  - Quick Actions overlay: "Download PNG", "Save PDF", "Add to Expense Tracker".
+
+#### 3. Engine 2: AI Receipt Parser (Drop & Extract UX)
+- Left Upload Panel:
+  - A gorgeous drag-and-drop file dropzone accepting PNG, JPG, or PDF.
+  - While processing, trigger a multi-step visual extraction loader ("Scanning text...", "Matching merchant...", "Calculating taxes...", "Formatting items...").
+- Right Structured Data Panel:
+  - Displays a clean, editable form pre-filled with the extracted data: Merchant Name, Date, Tax ID/GSTIN, Itemized Table, Subtotal, Tip/Service Charge, and Total.
+  - A validation badge ("99.4% Accuracy Match") to give the user immediate confidence.
+
+#### 4. The Expense Tracker Hub
+- A data table containing all transactions (both generated and parsed).
+- Columns: Date, Merchant, Category (Food, Travel, Tech, Utilities), Total Amount, and a "View Receipt" thumbnail.
+- Include a mini analytics dashboard at the top featuring key metrics: "Total Monthly Spend", "Tax/GST Paid", and a breakdown chart of categories.
+
+---
+
+### Technical Data Specifications (Mock Responses)
+
+To simulate realistic AI processing, ensure the mock engine parses inputs intelligently:
+- If a user triggers a "Restaurant" preset, automatically include itemized lines with appropriate service charges or regional taxes (like GST or VAT).
+- Ensure all math calculations match identically: $\text{Subtotal} + \text{Taxes} = \text{Total}$.
+- Keep data persistent locally across sessions using LocalStorage so that adding a generated or parsed receipt updates the Expense Dashboard instantly.
+
+Please generate the complete interactive interface, state logic, and modern responsive components for this application.
