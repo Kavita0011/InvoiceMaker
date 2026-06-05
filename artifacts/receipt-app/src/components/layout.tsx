@@ -1,8 +1,9 @@
 import { Link, useLocation } from "wouter";
 import { useTheme } from "./theme-provider";
-import { Receipt, FileSearch, LayoutDashboard, Moon, Sun, Menu } from "lucide-react";
+import { Receipt, FileSearch, LayoutDashboard, Moon, Sun, Menu, CreditCard, User, ShieldCheck } from "lucide-react";
 import { Button } from "./ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "./ui/sheet";
+import { Badge } from "./ui/badge";
 import { cn } from "@/lib/utils";
 import { useState } from "react";
 
@@ -17,28 +18,61 @@ export function Layout({ children }: { children: React.ReactNode }) {
     { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
   ];
 
+  const accountNavigation = [
+    { name: "My Account", href: "/account", icon: User },
+    { name: "Pricing", href: "/pricing", icon: CreditCard },
+  ];
+
+  const adminNavigation = [
+    { name: "Admin", href: "/admin", icon: ShieldCheck, badge: "Admin" },
+  ];
+
+  const NavItem = ({ item }: { item: { name: string; href: string; icon: React.ElementType; badge?: string } }) => {
+    const isActive = location === item.href;
+    return (
+      <Link key={item.name} href={item.href}>
+        <span
+          data-testid={`nav-link-${item.name.toLowerCase().replace(/\s+/g, "-")}`}
+          onClick={() => setIsMobileMenuOpen(false)}
+          className={cn(
+            "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-all cursor-pointer",
+            isActive
+              ? "bg-primary text-primary-foreground"
+              : "text-muted-foreground hover:bg-muted hover:text-foreground"
+          )}
+        >
+          <item.icon className="h-4 w-4 shrink-0" />
+          <span className="flex-1">{item.name}</span>
+          {item.badge && (
+            <Badge className="text-[10px] px-1.5 py-0 h-4 bg-primary/20 text-primary border-0">
+              {item.badge}
+            </Badge>
+          )}
+        </span>
+      </Link>
+    );
+  };
+
   const NavLinks = () => (
-    <div className="flex flex-col space-y-1">
-      {navigation.map((item) => {
-        const isActive = location === item.href;
-        return (
-          <Link key={item.name} href={item.href}>
-            <span
-              data-testid={`nav-link-${item.name.toLowerCase().replace(/\s+/g, "-")}`}
-              onClick={() => setIsMobileMenuOpen(false)}
-              className={cn(
-                "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-all cursor-pointer",
-                isActive
-                  ? "bg-primary text-primary-foreground"
-                  : "text-muted-foreground hover:bg-muted hover:text-foreground"
-              )}
-            >
-              <item.icon className="h-4 w-4" />
-              {item.name}
-            </span>
-          </Link>
-        );
-      })}
+    <div className="flex flex-col gap-4">
+      <div className="flex flex-col gap-0.5">
+        <p className="px-3 text-[10px] font-semibold uppercase tracking-widest text-muted-foreground/60 mb-1">
+          Tools
+        </p>
+        {navigation.map((item) => <NavItem key={item.name} item={item} />)}
+      </div>
+      <div className="flex flex-col gap-0.5">
+        <p className="px-3 text-[10px] font-semibold uppercase tracking-widest text-muted-foreground/60 mb-1">
+          Account
+        </p>
+        {accountNavigation.map((item) => <NavItem key={item.name} item={item} />)}
+      </div>
+      <div className="flex flex-col gap-0.5">
+        <p className="px-3 text-[10px] font-semibold uppercase tracking-widest text-muted-foreground/60 mb-1">
+          System
+        </p>
+        {adminNavigation.map((item) => <NavItem key={item.name} item={item} />)}
+      </div>
     </div>
   );
 
