@@ -1,9 +1,10 @@
-import { Switch, Route, Router as WouterRouter } from "wouter";
+import { Switch, Route, Router as WouterRouter, useLocation, Redirect } from "wouter";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Layout } from "@/components/layout";
+import { useAuth } from "@/lib/auth";
 import NotFound from "@/pages/not-found";
 import Home from "@/pages/home";
 import Parser from "@/pages/parser";
@@ -11,22 +12,86 @@ import Dashboard from "@/pages/dashboard";
 import Pricing from "@/pages/pricing";
 import UserDashboard from "@/pages/user-dashboard";
 import AdminDashboard from "@/pages/admin-dashboard";
+import Landing from "@/pages/landing";
+import SignIn from "@/pages/signin";
+import SignUp from "@/pages/signup";
+import Settings from "@/pages/settings";
 
 const queryClient = new QueryClient();
 
+function AuthGuard({ children }: { children: React.ReactNode }) {
+  const { isLoggedIn } = useAuth();
+  const [location] = useLocation();
+  if (!isLoggedIn) {
+    return <Redirect to={`/signin?next=${encodeURIComponent(location)}`} />;
+  }
+  return <>{children}</>;
+}
+
+function AdminGuard({ children }: { children: React.ReactNode }) {
+  const { isAdmin, isLoggedIn } = useAuth();
+  if (!isLoggedIn) return <Redirect to="/signin" />;
+  if (!isAdmin) return <Redirect to="/" />;
+  return <>{children}</>;
+}
+
 function Router() {
+  const { isLoggedIn } = useAuth();
+
   return (
-    <Layout>
-      <Switch>
-        <Route path="/" component={Home} />
-        <Route path="/parser" component={Parser} />
-        <Route path="/dashboard" component={Dashboard} />
-        <Route path="/pricing" component={Pricing} />
-        <Route path="/account" component={UserDashboard} />
-        <Route path="/admin" component={AdminDashboard} />
-        <Route component={NotFound} />
-      </Switch>
-    </Layout>
+    <Switch>
+      <Route path="/landing" component={Landing} />
+      <Route path="/signin" component={SignIn} />
+      <Route path="/signup" component={SignUp} />
+
+      <Route path="/">
+        {isLoggedIn ? (
+          <Layout>
+            <Home />
+          </Layout>
+        ) : (
+          <Landing />
+        )}
+      </Route>
+
+      <Route path="/parser">
+        <AuthGuard>
+          <Layout><Parser /></Layout>
+        </AuthGuard>
+      </Route>
+
+      <Route path="/dashboard">
+        <AuthGuard>
+          <Layout><Dashboard /></Layout>
+        </AuthGuard>
+      </Route>
+
+      <Route path="/pricing">
+        <AuthGuard>
+          <Layout><Pricing /></Layout>
+        </AuthGuard>
+      </Route>
+
+      <Route path="/account">
+        <AuthGuard>
+          <Layout><UserDashboard /></Layout>
+        </AuthGuard>
+      </Route>
+
+      <Route path="/settings">
+        <AuthGuard>
+          <Layout><Settings /></Layout>
+        </AuthGuard>
+      </Route>
+
+      <Route path="/admin">
+        <AdminGuard>
+          <Layout><AdminDashboard /></Layout>
+        </AdminGuard>
+      </Route>
+
+      <Route component={NotFound} />
+    </Switch>
   );
 }
 
