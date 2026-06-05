@@ -16,6 +16,10 @@ import Landing from "@/pages/landing";
 import SignIn from "@/pages/signin";
 import SignUp from "@/pages/signup";
 import Settings from "@/pages/settings";
+import Terms from "@/pages/terms";
+import Privacy from "@/pages/privacy";
+import BillingGuide from "@/pages/billing-guide";
+import Cookies from "@/pages/cookies";
 
 const queryClient = new QueryClient();
 
@@ -89,6 +93,11 @@ function Router() {
           <Layout><AdminDashboard /></Layout>
         </AdminGuard>
       </Route>
+
+      <Route path="/terms" component={Terms} />
+      <Route path="/privacy" component={Privacy} />
+      <Route path="/billing-guide" component={BillingGuide} />
+      <Route path="/cookies" component={Cookies} />
 
       <Route component={NotFound} />
     </Switch>

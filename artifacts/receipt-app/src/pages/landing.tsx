@@ -1,4 +1,4 @@
-import { useLocation } from "wouter";
+import { useLocation, Link } from "wouter";
 import { Receipt, FileSearch, LayoutDashboard, Sparkles, ShieldCheck, IndianRupee, ArrowRight, CheckCircle2, Star, Zap, Building2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -222,10 +222,11 @@ export default function Landing() {
             <span className="font-semibold text-foreground">ReceiptAI</span>
             <span>© 2026</span>
           </div>
-          <div className="flex gap-6">
-            <span className="hover:text-foreground cursor-pointer">Privacy</span>
-            <span className="hover:text-foreground cursor-pointer">Terms</span>
-            <span className="hover:text-foreground cursor-pointer">Support</span>
+          <div className="flex flex-wrap gap-x-6 gap-y-2 justify-center">
+            <Link href="/privacy"><span className="hover:text-foreground cursor-pointer transition-colors">Privacy & Copyright</span></Link>
+            <Link href="/terms"><span className="hover:text-foreground cursor-pointer transition-colors">Terms & Conditions</span></Link>
+            <Link href="/billing-guide"><span className="hover:text-foreground cursor-pointer transition-colors">Billing Guide</span></Link>
+            <Link href="/cookies"><span className="hover:text-foreground cursor-pointer transition-colors">Cookie Policy</span></Link>
           </div>
         </div>
       </footer>
