@@ -37,7 +37,13 @@ function Barcode() {
   );
 }
 
-export function ReceiptPreview({ data }: { data: Partial<ReceiptData> }) {
+export function ReceiptPreview({
+  data,
+  watermark = false,
+}: {
+  data: Partial<ReceiptData>;
+  watermark?: boolean;
+}) {
   if (!data) return null;
 
   const fmt = (n?: number) =>
@@ -161,6 +167,52 @@ export function ReceiptPreview({ data }: { data: Partial<ReceiptData> }) {
           }} />
         ))}
       </div>
+
+      {/* Watermark overlay — shown on free plan preview and on downloaded image */}
+      {watermark && (
+        <div
+          className="absolute inset-0 pointer-events-none flex items-center justify-center"
+          aria-hidden="true"
+        >
+          {/* Diagonal repeating pattern */}
+          <svg
+            className="absolute inset-0 w-full h-full"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <defs>
+              <pattern id="wm-pattern" x="0" y="0" width="160" height="80" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
+                <text
+                  x="0" y="52"
+                  fontSize="13"
+                  fontFamily="monospace"
+                  fontWeight="700"
+                  letterSpacing="2"
+                  fill="rgba(0,0,0,0.10)"
+                >
+                  ReceiptAI Free
+                </text>
+              </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#wm-pattern)" />
+          </svg>
+
+          {/* Centre stamp */}
+          <div
+            className="relative z-10 border-2 rounded px-3 py-1.5 rotate-[-20deg]"
+            style={{
+              borderColor: "rgba(99,102,241,0.35)",
+              background: "rgba(99,102,241,0.06)",
+            }}
+          >
+            <span
+              className="text-[11px] font-bold tracking-widest uppercase"
+              style={{ color: "rgba(99,102,241,0.45)" }}
+            >
+              ReceiptAI Free
+            </span>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
