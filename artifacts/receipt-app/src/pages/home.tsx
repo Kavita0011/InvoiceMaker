@@ -1,5 +1,6 @@
 import { useState, useRef } from "react";
 import { useLocation } from "wouter";
+import { useSeo, SEO_PAGES } from "@/lib/seo";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { generateMockReceipt } from "@/lib/mock-ai";
@@ -35,6 +36,7 @@ const PRESETS = [
 ];
 
 export default function Home() {
+  useSeo(SEO_PAGES.home);
   const [prompt, setPrompt] = useState("");
   const [isGenerating, setIsGenerating] = useState(false);
   const [isDownloading, setIsDownloading] = useState(false);

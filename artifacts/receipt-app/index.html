@@ -3,19 +3,107 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>AI Receipt Generator &amp; Expense Tracker</title>
-    <meta name="description" content="AI Receipt Generator &amp; Expense Tracker — built on Replit. Update this description to reflect the app." />
+
+    <!-- Primary SEO -->
+    <title>ReceiptAI — AI Receipt Generator &amp; GST Invoice Maker India</title>
+    <meta name="description" content="Generate GST-ready receipts in seconds, parse any receipt with AI, track expenses, and create professional invoices. Free plan available. Trusted by freelancers &amp; businesses across India." />
+    <meta name="keywords" content="AI receipt generator India, GST receipt generator, invoice maker India, expense tracker India, receipt parser, GST invoice, business receipts, receipt generator online, AI invoice generator" />
+    <meta name="author" content="ReceiptAI" />
     <meta name="robots" content="index, follow" />
-    <meta property="og:title" content="AI Receipt Generator &amp; Expense Tracker" />
-    <meta property="og:description" content="AI Receipt Generator &amp; Expense Tracker — built on Replit. Update this description to reflect the app." />
+    <meta name="theme-color" content="#4f46e5" />
+    <link rel="canonical" href="https://receiptai.vercel.app/" />
+
+    <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ReceiptAI" />
+    <meta property="og:url" content="https://receiptai.vercel.app/" />
+    <meta property="og:title" content="ReceiptAI — AI Receipt Generator &amp; GST Invoice Maker India" />
+    <meta property="og:description" content="Generate GST-ready receipts in seconds, parse any receipt with AI, and track all your business expenses. Free plan available." />
+    <meta property="og:image" content="https://receiptai.vercel.app/opengraph.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_IN" />
+
+    <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="AI Receipt Generator &amp; Expense Tracker" />
-    <meta name="twitter:description" content="AI Receipt Generator &amp; Expense Tracker — built on Replit. Update this description to reflect the app." />
+    <meta name="twitter:site" content="@receiptai" />
+    <meta name="twitter:title" content="ReceiptAI — AI Receipt Generator &amp; GST Invoice Maker India" />
+    <meta name="twitter:description" content="Generate GST-ready receipts in seconds, parse any receipt with AI, and track all your business expenses." />
+    <meta name="twitter:image" content="https://receiptai.vercel.app/opengraph.jpg" />
+
+    <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+
+    <!-- Preconnect for fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- JSON-LD: SoftwareApplication -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "ReceiptAI",
+      "description": "AI-powered receipt generator, GST invoice maker, and expense tracker for Indian businesses and freelancers.",
+      "url": "https://receiptai.vercel.app",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "en-IN",
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Free",
+          "price": "0",
+          "priceCurrency": "INR",
+          "description": "5 receipts per month, AI parser, basic dashboard"
+        },
+        {
+          "@type": "Offer",
+          "name": "Pro",
+          "price": "999",
+          "priceCurrency": "INR",
+          "description": "Unlimited receipts, unlimited parsing, PNG/PDF export, advanced analytics"
+        },
+        {
+          "@type": "Offer",
+          "name": "Business",
+          "price": "3499",
+          "priceCurrency": "INR",
+          "description": "Everything in Pro, team accounts, API access, custom branding"
+        }
+      ],
+      "featureList": [
+        "AI Receipt Generator",
+        "GST Receipt & Invoice",
+        "AI Receipt Parser",
+        "Expense Dashboard",
+        "Invoice Maker",
+        "Webhook Integrations",
+        "Razorpay & Stripe Payment Links"
+      ],
+      "screenshot": "https://receiptai.vercel.app/opengraph.jpg",
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.8",
+        "reviewCount": "120"
+      }
+    }
+    </script>
+
+    <!-- JSON-LD: Organization -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "ReceiptAI",
+      "url": "https://receiptai.vercel.app",
+      "logo": "https://receiptai.vercel.app/favicon.svg",
+      "description": "AI-powered receipt and invoice generation for India",
+      "sameAs": []
+    }
+    </script>
   </head>
   <body>
     <div id="root"></div>

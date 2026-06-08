@@ -9,6 +9,7 @@ import { Switch } from "@/components/ui/switch";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth, signOut } from "@/lib/auth";
+import { useSeo, SEO_PAGES } from "@/lib/seo";
 
 const PLAN_LABEL: Record<string, string> = { free: "Free", pro: "Pro", business: "Business" };
 const PLAN_COLOR: Record<string, string> = {
@@ -18,6 +19,7 @@ const PLAN_COLOR: Record<string, string> = {
 };
 
 export default function Settings() {
+  useSeo(SEO_PAGES.settings);
   const { user } = useAuth();
   const { toast } = useToast();
   const [, navigate] = useLocation();

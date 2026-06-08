@@ -1,6 +1,7 @@
 import { useLocation } from "wouter";
 import { ArrowLeft, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useSeo, SEO_PAGES } from "@/lib/seo";
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -12,6 +13,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 }
 
 export default function Privacy() {
+  useSeo(SEO_PAGES.privacy);
   const [, navigate] = useLocation();
   return (
     <div className="min-h-screen bg-background">

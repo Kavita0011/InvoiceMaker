@@ -1,5 +1,6 @@
 import { useState, useRef, useCallback } from "react";
 import { useLocation } from "wouter";
+import { useSeo, SEO_PAGES } from "@/lib/seo";
 import {
   Plus, Trash2, Download, Mail, Send, Copy, Check,
   Building2, User, FileText, IndianRupee, Link2,
@@ -219,6 +220,7 @@ function Section({ title, icon: Icon, open, onToggle, children }: {
 
 // ----------- Main page -----------
 export default function InvoiceMaker() {
+  useSeo(SEO_PAGES.invoice);
   const [inv, setInv] = useState<InvoiceData>(emptyInvoice);
   const [openSections, setOpenSections] = useState({ from: true, to: true, items: true, extra: false });
   const [isDownloading, setIsDownloading] = useState(false);

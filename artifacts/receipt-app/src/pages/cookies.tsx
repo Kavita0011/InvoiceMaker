@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useLocation } from "wouter";
 import { ArrowLeft, Cookie, CheckCircle2, XCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useSeo, SEO_PAGES } from "@/lib/seo";
 import { Switch } from "@/components/ui/switch";
 import { useToast } from "@/hooks/use-toast";
 
@@ -27,6 +28,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 }
 
 export default function Cookies() {
+  useSeo(SEO_PAGES.cookies);
   const [, navigate] = useLocation();
   const { toast } = useToast();
   const [prefs, setPrefs] = useState<CookiePrefs>(getPrefs);

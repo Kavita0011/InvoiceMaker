@@ -1,2 +1,10 @@
 User-agent: *
 Allow: /
+
+# Disallow private/auth pages
+Disallow: /admin
+Disallow: /account
+Disallow: /settings
+Disallow: /dashboard
+
+Sitemap: https://receiptai.vercel.app/sitemap.xml

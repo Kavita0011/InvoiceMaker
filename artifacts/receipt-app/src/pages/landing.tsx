@@ -2,6 +2,7 @@ import { useLocation, Link } from "wouter";
 import { Receipt, FileSearch, LayoutDashboard, Sparkles, ShieldCheck, IndianRupee, ArrowRight, CheckCircle2, Star, Zap, Building2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { useSeo, SEO_PAGES } from "@/lib/seo";
 
 const features = [
   {
@@ -58,6 +59,7 @@ const plans = [
 ];
 
 export default function Landing() {
+  useSeo(SEO_PAGES.landing);
   const [, navigate] = useLocation();
 
   return (

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useLocation } from "wouter";
+import { useSeo, SEO_PAGES } from "@/lib/seo";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -34,6 +35,7 @@ const EXTRACTION_STEPS = [
 ];
 
 export default function Parser() {
+  useSeo(SEO_PAGES.parser);
   const [isDragging, setIsDragging] = useState(false);
   const [fileName, setFileName] = useState<string | null>(null);
   const [extractionStep, setExtractionStep] = useState<number>(-1);

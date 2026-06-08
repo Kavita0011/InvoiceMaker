@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useLocation } from "wouter";
+import { useSeo, SEO_PAGES } from "@/lib/seo";
 import { Check, Zap, Building2, Sparkles, CreditCard, IndianRupee, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -163,6 +164,7 @@ function PricingCard({
 }
 
 export default function Pricing() {
+  useSeo(SEO_PAGES.pricing);
   const [isYearly, setIsYearly] = useState(false);
   const [isLoading, setIsLoading] = useState<string | null>(null);
   const { toast } = useToast();

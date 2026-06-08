@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useSeo, SEO_PAGES } from "@/lib/seo";
 import {
   Webhook, Mail, CreditCard, Save, CheckCircle, AlertCircle,
   Eye, EyeOff, Plus, X, Link2, IndianRupee, Loader2,
@@ -27,6 +28,7 @@ const EVENT_LABELS: Record<WebhookConfig["events"][number], string> = {
 };
 
 export default function Integrations() {
+  useSeo(SEO_PAGES.integrations);
   const [config, setConfig] = useState<IntegrationsConfig>(getIntegrations);
   const [showSecret, setShowSecret] = useState(false);
   const [showStripeKey, setShowStripeKey] = useState(false);
