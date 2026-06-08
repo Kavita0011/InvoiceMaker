@@ -5,6 +5,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Layout } from "@/components/layout";
 import { useAuth } from "@/lib/auth";
+import { setBaseUrl } from "@workspace/api-client-react";
 import NotFound from "@/pages/not-found";
 import Home from "@/pages/home";
 import Parser from "@/pages/parser";
@@ -20,6 +21,15 @@ import Terms from "@/pages/terms";
 import Privacy from "@/pages/privacy";
 import BillingGuide from "@/pages/billing-guide";
 import Cookies from "@/pages/cookies";
+
+// Wire the API base URL once at startup.
+// In Replit the shared proxy routes /api/* to the API server automatically.
+// On Vercel, set VITE_API_URL=https://receiptai-api.onrender.com so all
+// fetch calls are directed to the Render backend instead of the CDN.
+const apiUrl = import.meta.env.VITE_API_URL as string | undefined;
+if (apiUrl) {
+  setBaseUrl(apiUrl);
+}
 
 const queryClient = new QueryClient();
 
