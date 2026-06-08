@@ -24,8 +24,7 @@ export default function SignUp() {
     if (password.length < 6) { setError("Password must be at least 6 characters."); return; }
     if (password !== confirm) { setError("Passwords do not match."); return; }
     setLoading(true);
-    await new Promise((r) => setTimeout(r, 700));
-    const result = signUp(name, email, password);
+    const result = await signUp(name, email, password);
     setLoading(false);
     if ("error" in result) { setError(result.error); return; }
     navigate("/");

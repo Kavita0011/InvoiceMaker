@@ -21,8 +21,7 @@ export default function SignIn() {
     setError("");
     if (!email || !password) { setError("Please fill in all fields."); return; }
     setLoading(true);
-    await new Promise((r) => setTimeout(r, 600));
-    const result = signIn(email, password);
+    const result = await signIn(email, password);
     setLoading(false);
     if ("error" in result) { setError(result.error); return; }
     navigate("/");
