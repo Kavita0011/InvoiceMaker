@@ -3,6 +3,7 @@ import { useTheme } from "./theme-provider";
 import {
   Receipt, FileSearch, LayoutDashboard, Moon, Sun, Menu,
   CreditCard, User, ShieldCheck, Settings, LogOut, ChevronDown,
+  FileText, Plug,
 } from "lucide-react";
 import { Button } from "./ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "./ui/sheet";
@@ -26,8 +27,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
   const navigation = [
     { name: "Receipt Creator", href: "/", icon: Receipt },
+    { name: "Invoice Maker", href: "/invoice", icon: FileText },
     { name: "Parser", href: "/parser", icon: FileSearch },
     { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
+    { name: "Integrations", href: "/integrations", icon: Plug },
   ];
 
   const accountNavigation = [

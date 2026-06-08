@@ -21,6 +21,8 @@ import Terms from "@/pages/terms";
 import Privacy from "@/pages/privacy";
 import BillingGuide from "@/pages/billing-guide";
 import Cookies from "@/pages/cookies";
+import InvoiceMaker from "@/pages/invoice-maker";
+import Integrations from "@/pages/integrations";
 
 // Wire the API base URL once at startup.
 // In Replit the shared proxy routes /api/* to the API server automatically.
@@ -102,6 +104,18 @@ function Router() {
         <AdminGuard>
           <Layout><AdminDashboard /></Layout>
         </AdminGuard>
+      </Route>
+
+      <Route path="/invoice">
+        <AuthGuard>
+          <Layout><InvoiceMaker /></Layout>
+        </AuthGuard>
+      </Route>
+
+      <Route path="/integrations">
+        <AuthGuard>
+          <Layout><Integrations /></Layout>
+        </AuthGuard>
       </Route>
 
       <Route path="/terms" component={Terms} />
