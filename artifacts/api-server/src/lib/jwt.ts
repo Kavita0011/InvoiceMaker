@@ -9,6 +9,7 @@ export interface JwtPayload {
   role: string;
   plan: string;
   name: string;
+  createdAt: string;
 }
 
 export function signToken(payload: JwtPayload): string {

@@ -52,7 +52,7 @@ router.post("/auth/signup", async (req, res): Promise<void> => {
     .values({ id: makeId(), name, email: email.toLowerCase(), passwordHash, role: "user", plan: "free" })
     .returning();
 
-  const token = signToken({ userId: user.id, email: user.email, role: user.role, plan: user.plan, name: user.name });
+  const token = signToken({ userId: user.id, email: user.email, role: user.role, plan: user.plan, name: user.name, createdAt: user.createdAt.toISOString() });
   res.status(201).json({ token, user: userToPublic(user) });
 });
 
@@ -79,7 +79,7 @@ router.post("/auth/signin", async (req, res): Promise<void> => {
     return;
   }
 
-  const token = signToken({ userId: user.id, email: user.email, role: user.role, plan: user.plan, name: user.name });
+  const token = signToken({ userId: user.id, email: user.email, role: user.role, plan: user.plan, name: user.name, createdAt: user.createdAt.toISOString() });
   res.json({ token, user: userToPublic(user) });
 });
 

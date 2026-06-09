@@ -29,7 +29,7 @@ function tokenToUser(token: string): AuthUser | null {
     email: payload.email as string,
     role: (payload.role as "admin" | "user") ?? "user",
     plan: (payload.plan as "free" | "pro" | "business") ?? "free",
-    createdAt: typeof payload.iat === "number" ? new Date(payload.iat * 1000).toISOString() : new Date().toISOString(),
+    createdAt: typeof payload.createdAt === "string" ? payload.createdAt : typeof payload.iat === "number" ? new Date(payload.iat * 1000).toISOString() : new Date().toISOString(),
     avatar: getInitials((payload.name as string) ?? "?"),
   };
 }
