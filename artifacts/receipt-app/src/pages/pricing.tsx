@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useLocation } from "wouter";
 import { useSeo, SEO_PAGES } from "@/lib/seo";
-import { Check, Zap, Building2, Sparkles, CreditCard, IndianRupee, Star } from "lucide-react";
+import { Check, Zap, Building2, Sparkles, CreditCard, IndianRupee, Star, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
@@ -241,27 +241,101 @@ export default function Pricing() {
         ))}
       </div>
 
-      <div className="border border-border rounded-xl p-6 bg-muted/30 flex flex-col gap-3">
-        <h3 className="font-semibold text-foreground">Payment methods accepted</h3>
-        <div className="flex flex-wrap gap-4 text-sm text-muted-foreground">
-          {paySettings.stripeEnabled && (
-            <span className="flex items-center gap-2">
-              <CreditCard className="w-4 h-4" /> Visa, Mastercard, Amex via Stripe
-            </span>
-          )}
-          {paySettings.razorpayEnabled && (
-            <span className="flex items-center gap-2">
-              <IndianRupee className="w-4 h-4" /> UPI, NetBanking, Wallets via Razorpay
-            </span>
-          )}
-          {!paySettings.stripeEnabled && !paySettings.razorpayEnabled && (
-            <span className="text-muted-foreground/60">No payment gateways currently enabled.</span>
-          )}
+      {/* Payment methods */}
+      <div className="rounded-2xl border border-border bg-card overflow-hidden">
+        <div className="px-6 py-5 border-b border-border bg-muted/30">
+          <h3 className="font-semibold text-foreground text-sm">Accepted Payment Methods</h3>
+          <p className="text-xs text-muted-foreground mt-0.5">
+            Secure checkout via Razorpay &amp; Stripe · PCI-DSS Level 1 · RBI Certified
+            {paySettings.gstPercent > 0 && ` · ${paySettings.gstPercent}% GST included`}
+          </p>
         </div>
-        <p className="text-xs text-muted-foreground">
-          Payments are processed securely. We never store your card details.
-          {paySettings.gstPercent > 0 && ` ${paySettings.gstPercent}% GST applicable on Indian transactions.`}
-        </p>
+
+        <div className="px-6 py-5 flex flex-col gap-5">
+          {/* Indian payment row */}
+          <div className="flex flex-col gap-2.5">
+            <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide flex items-center gap-1.5">
+              <IndianRupee className="w-3.5 h-3.5" /> India
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {[
+                { label: "UPI", color: "bg-violet-50 dark:bg-violet-950/50 text-violet-700 dark:text-violet-300 border-violet-200 dark:border-violet-800" },
+                { label: "RuPay", color: "bg-orange-50 dark:bg-orange-950/50 text-orange-700 dark:text-orange-300 border-orange-200 dark:border-orange-800" },
+                { label: "Net Banking", color: "bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-800" },
+                { label: "EMI", color: "bg-green-50 dark:bg-green-950/50 text-green-700 dark:text-green-300 border-green-200 dark:border-green-800" },
+                { label: "Wallets", color: "bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800" },
+                { label: "PayTM", color: "bg-sky-50 dark:bg-sky-950/50 text-sky-700 dark:text-sky-300 border-sky-200 dark:border-sky-800" },
+                { label: "Google Pay", color: "bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800" },
+                { label: "PhonePe", color: "bg-purple-50 dark:bg-purple-950/50 text-purple-700 dark:text-purple-300 border-purple-200 dark:border-purple-800" },
+              ].map(({ label, color }) => (
+                <span
+                  key={label}
+                  className={cn(
+                    "inline-flex items-center px-3 py-1.5 rounded-lg border text-xs font-semibold tracking-wide",
+                    color
+                  )}
+                >
+                  {label}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          {/* International cards row */}
+          <div className="flex flex-col gap-2.5">
+            <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide flex items-center gap-1.5">
+              <CreditCard className="w-3.5 h-3.5" /> Cards
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {[
+                { label: "Visa", color: "bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-800" },
+                { label: "Mastercard", color: "bg-red-50 dark:bg-red-950/50 text-red-700 dark:text-red-300 border-red-200 dark:border-red-800" },
+                { label: "Amex", color: "bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800" },
+                { label: "Diners", color: "bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700" },
+                { label: "Debit Card", color: "bg-teal-50 dark:bg-teal-950/50 text-teal-700 dark:text-teal-300 border-teal-200 dark:border-teal-800" },
+              ].map(({ label, color }) => (
+                <span
+                  key={label}
+                  className={cn(
+                    "inline-flex items-center px-3 py-1.5 rounded-lg border text-xs font-semibold tracking-wide",
+                    color
+                  )}
+                >
+                  {label}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          {/* Trust bar */}
+          <div className="flex flex-wrap items-center gap-4 pt-1 border-t border-border">
+            {[
+              { icon: ShieldCheck, text: "PCI-DSS Level 1" },
+              { icon: ShieldCheck, text: "RBI Certified" },
+              { icon: ShieldCheck, text: "256-bit SSL" },
+              { icon: ShieldCheck, text: "No card data stored" },
+            ].map(({ icon: Icon, text }) => (
+              <span key={text} className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                <Icon className="w-3.5 h-3.5 text-green-500 shrink-0" />
+                {text}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* FAQ strip */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
+        {[
+          { q: "Can I cancel anytime?", a: "Yes. Cancel anytime from My Account. You keep access until the end of the billing period." },
+          { q: "Is GST invoice provided?", a: "A GST invoice is auto-generated for every payment and available under My Account → Download Invoices." },
+          { q: "Is my payment secure?", a: "We never store card numbers. All transactions are encrypted and processed by Razorpay or Stripe." },
+        ].map(({ q, a }) => (
+          <div key={q} className="rounded-xl border border-border p-4 flex flex-col gap-1.5">
+            <p className="font-semibold text-foreground text-sm">{q}</p>
+            <p className="text-xs text-muted-foreground leading-relaxed">{a}</p>
+          </div>
+        ))}
       </div>
     </div>
   );

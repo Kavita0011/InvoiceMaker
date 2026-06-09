@@ -102,7 +102,7 @@ export default function Settings() {
           <div className="flex flex-col gap-1.5">
             <Label htmlFor="email-field">Email</Label>
             <Input id="email-field" value={email} disabled className="opacity-60 cursor-not-allowed" />
-            <p className="text-xs text-muted-foreground">Email cannot be changed in demo mode.</p>
+            <p className="text-xs text-muted-foreground">Email address is fixed and cannot be changed.</p>
           </div>
           <div className="flex gap-2">
             <Button size="sm" className="gap-1.5" onClick={handleSaveProfile} data-testid="btn-save-profile">
